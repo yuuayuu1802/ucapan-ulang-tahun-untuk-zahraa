@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Haliman</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .card {
+      max-width: 800px;
+      width: 100%;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      display: none;
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 700;
+      color: #d6336c;
+      margin-bottom: 12px;
+      animation: fadeInDown 1s ease both;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 400;
+      color: #555;
+      margin-bottom: 28px;
+      animation: fadeInDown 1.4s ease both;
+    }
+
+    p.message {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 30px;
+      animation: fadeInUp 2s ease both;
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #b82e58;
+    }
+
+    .signature {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #777;
+      animation: fadeIn 2.6s ease both;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Surprise button */
+    .surprise-btn {
+      padding: 18px 36px;
+      font-size: 20px;
+      font-weight: 600;
+      background: #d6336c;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(214,51,108,0.3);
+      transition: transform 0.3s ease, background 0.3s ease;
+      animation: pulse 1.8s infinite;
+    }
+    .surprise-btn:hover {
+      background: #b82e58;
+      transform: scale(1.05);
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(214,51,108,0.5); }
+      50% { box-shadow: 0 0 0 25px rgba(214,51,108,0); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #d6336c;
+      top: -10px;
+      animation: fall linear forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Surprise button -->
+  <button class="surprise-btn" id="surpriseBtn">Click for a Surprise 🎁</button>
+
+  <!-- Card hidden until clicked -->
+  <div class="card" id="birthdayCard">
+    <h1>Happy Birthday, Zahra 🎂</h1>
+    <h2>My best friend forever</h2>
+
+    <p class="message">
+      Today is your special day. May this new chapter bring you endless joy, success, and unforgettable adventures. 
+      Thank you for always being there — through laughter, tears, and every little moment. 
+      <span class="highlight">Wishing you health, happiness, and love always.</span>
+    </p>
+
+    <div class="signature">With all my best wishes — Your BFF 💕</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('surpriseBtn');
+    const card = document.getElementById('birthdayCard');
+
+    btn.addEventListener('click', () => {
+      btn.style.display = 'none';
+      card.style.display = 'block';
+      launchConfetti();
+    });
+
+    function launchConfetti() {
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.background = `hsl(${Math.random()*360}, 80%, 60%)`;
+        confetti.style.animationDuration = 2 + Math.random() * 3 + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+  </script>
+</body>
+</html>
